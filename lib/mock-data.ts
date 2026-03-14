@@ -230,3 +230,281 @@ export const mockGoals = [
     status: 'completed',
   },
 ];
+
+// Gamification - Streaks, Badges, Achievements
+export const mockUserStreaks = {
+  current: 12,
+  longest: 28,
+  weeklyGoal: 7,
+};
+
+export const mockBadges = [
+  {
+    id: 'perfect-week',
+    name: 'Perfect Week',
+    description: '7 consecutive days of 80+ score',
+    earned: true,
+    earnedDate: '2024-03-10',
+    icon: 'award',
+  },
+  {
+    id: 'stretch-champion',
+    name: 'Stretch Champion',
+    description: 'Completed 50 stretch exercises',
+    earned: true,
+    earnedDate: '2024-02-28',
+    icon: 'zap',
+  },
+  {
+    id: 'early-bird',
+    name: 'Early Bird',
+    description: 'Good posture before 8 AM for 5 days',
+    earned: true,
+    earnedDate: '2024-03-05',
+    icon: 'sunrise',
+  },
+  {
+    id: 'no-slouch',
+    name: 'No Slouch',
+    description: '0 slouch detections in a day',
+    earned: false,
+    progress: 75,
+    icon: 'shield',
+  },
+  {
+    id: 'marathon-sitter',
+    name: 'Marathon Sitter',
+    description: '30+ hours of monitoring',
+    earned: false,
+    progress: 42,
+    icon: 'activity',
+  },
+];
+
+export const mockAchievements = [
+  {
+    id: 'streak-3',
+    title: '3-Day Streak',
+    description: 'Maintain 3 consecutive days of good posture',
+    icon: 'flame',
+    tier: 'bronze',
+  },
+  {
+    id: 'streak-7',
+    title: '7-Day Streak',
+    description: 'Maintain 7 consecutive days of good posture',
+    icon: 'flame',
+    tier: 'silver',
+  },
+  {
+    id: 'streak-30',
+    title: '30-Day Streak',
+    description: 'Maintain 30 consecutive days of good posture',
+    icon: 'flame',
+    tier: 'gold',
+  },
+];
+
+// Pose Skeleton Data (for visualization)
+export const mockPoseSkeleton = {
+  nose: { x: 320, y: 150, confidence: 0.99 },
+  leftEye: { x: 305, y: 135, confidence: 0.98 },
+  rightEye: { x: 335, y: 135, confidence: 0.98 },
+  leftEar: { x: 290, y: 140, confidence: 0.97 },
+  rightEar: { x: 350, y: 140, confidence: 0.97 },
+  leftShoulder: { x: 250, y: 220, confidence: 0.96 },
+  rightShoulder: { x: 390, y: 220, confidence: 0.96 },
+  leftElbow: { x: 200, y: 280, confidence: 0.95 },
+  rightElbow: { x: 440, y: 280, confidence: 0.95 },
+  leftWrist: { x: 170, y: 320, confidence: 0.94 },
+  rightWrist: { x: 470, y: 320, confidence: 0.94 },
+  leftHip: { x: 280, y: 360, confidence: 0.95 },
+  rightHip: { x: 360, y: 360, confidence: 0.95 },
+  leftKnee: { x: 270, y: 430, confidence: 0.94 },
+  rightKnee: { x: 370, y: 430, confidence: 0.94 },
+  leftAnkle: { x: 260, y: 480, confidence: 0.93 },
+  rightAnkle: { x: 380, y: 480, confidence: 0.93 },
+};
+
+// Smart Break Reminder
+export const mockBreakReminder = {
+  enabled: true,
+  sitDuration: 50,
+  breakDuration: 2,
+  nextReminderAt: new Date(Date.now() + 10 * 60000),
+  reminderFrequency: 45,
+};
+
+// AI Health Coach Suggestions
+export const mockCoachSuggestions = [
+  {
+    id: 'suggestion-1',
+    type: 'posture',
+    priority: 'high',
+    message: 'Straighten your back',
+    details: 'Your spine is not aligned properly. Sit up straight and engage your core.',
+    actionable: true,
+  },
+  {
+    id: 'suggestion-2',
+    type: 'screen',
+    priority: 'medium',
+    message: 'Keep your screen at eye level',
+    details: 'Your screen position is causing neck strain. Adjust it to be at eye level.',
+    actionable: true,
+  },
+  {
+    id: 'suggestion-3',
+    type: 'shoulders',
+    priority: 'medium',
+    message: 'Relax your shoulders',
+    details: 'Your shoulders are tensed. Take a deep breath and relax them.',
+    actionable: true,
+  },
+  {
+    id: 'suggestion-4',
+    type: 'break',
+    priority: 'low',
+    message: 'Consider taking a break',
+    details: 'You\'ve been sitting for a while. A quick stretch break can help.',
+    actionable: true,
+  },
+];
+
+// Desk Setup Recommendation
+export const mockDeskSetup = {
+  monitorDistance: {
+    current: 45,
+    recommended: 55,
+    unit: 'cm',
+    status: 'needs-adjustment',
+  },
+  monitorHeight: {
+    current: 15,
+    recommended: 25,
+    unit: 'cm from desk',
+    status: 'needs-adjustment',
+  },
+  chairHeight: {
+    current: 40,
+    recommended: 42,
+    unit: 'cm',
+    status: 'good',
+  },
+  keyboardHeight: {
+    current: 72,
+    recommended: 75,
+    unit: 'cm',
+    status: 'optimal',
+  },
+  footSupport: {
+    status: 'missing',
+    recommendation: 'Use a footrest to keep feet flat',
+  },
+};
+
+// Stretch Exercise Suggestions
+export const mockStretchExercises = [
+  {
+    id: 'stretch-1',
+    name: 'Neck Flexion & Extension',
+    duration: 30,
+    reps: 8,
+    instructions: 'Lower your chin to your chest, then tilt your head back slowly.',
+    targetArea: 'neck',
+    difficulty: 'easy',
+    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773',
+  },
+  {
+    id: 'stretch-2',
+    name: 'Shoulder Shrug & Roll',
+    duration: 30,
+    reps: 10,
+    instructions: 'Raise shoulders to ears, then rotate them backward in circles.',
+    targetArea: 'shoulders',
+    difficulty: 'easy',
+    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773',
+  },
+  {
+    id: 'stretch-3',
+    name: 'Spinal Twist',
+    duration: 45,
+    reps: 8,
+    instructions: 'Cross one leg over the other while seated, then twist gently.',
+    targetArea: 'back',
+    difficulty: 'medium',
+    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773',
+  },
+  {
+    id: 'stretch-4',
+    name: 'Chest Opener',
+    duration: 30,
+    reps: 10,
+    instructions: 'Interlace fingers behind your back and gently pull arms down.',
+    targetArea: 'chest',
+    difficulty: 'easy',
+    image: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773',
+  },
+];
+
+// Smart Notifications History
+export const mockNotifications = [
+  {
+    id: 'notif-1',
+    type: 'slouch',
+    title: 'Slouching Detected',
+    message: 'Your posture has declined. Straighten your back.',
+    timestamp: new Date(Date.now() - 5 * 60000),
+    read: false,
+    actionable: true,
+  },
+  {
+    id: 'notif-2',
+    type: 'break',
+    title: 'Break Time Reminder',
+    message: 'You\'ve been sitting for 45 minutes. Time for a stretch!',
+    timestamp: new Date(Date.now() - 15 * 60000),
+    read: true,
+    actionable: true,
+  },
+  {
+    id: 'notif-3',
+    type: 'neck-bend',
+    title: 'Neck Strain Risk',
+    message: 'Your neck is bent too far forward. Adjust screen position.',
+    timestamp: new Date(Date.now() - 30 * 60000),
+    read: true,
+    actionable: true,
+  },
+  {
+    id: 'notif-4',
+    type: 'achievement',
+    title: 'Achievement Unlocked',
+    message: 'You\'ve reached a 7-day perfect posture streak!',
+    timestamp: new Date(Date.now() - 120 * 60000),
+    read: true,
+    actionable: false,
+  },
+];
+
+// Corporate/School Mode Data
+export const mockCorporateMode = {
+  organizationName: 'Tech Corp',
+  organizationType: 'corporate',
+  admin: true,
+  employees: 150,
+  departments: [
+    { name: 'Engineering', employees: 45, avgScore: 82 },
+    { name: 'Design', employees: 20, avgScore: 78 },
+    { name: 'Sales', employees: 35, avgScore: 75 },
+    { name: 'HR', employees: 15, avgScore: 80 },
+    { name: 'Operations', employees: 35, avgScore: 73 },
+  ],
+  dashboardMetrics: {
+    orgAvgScore: 77,
+    healthScore: 78,
+    complianceRate: 85,
+    activeUsers: 132,
+    wellnessIndex: 8.2,
+  },
+};

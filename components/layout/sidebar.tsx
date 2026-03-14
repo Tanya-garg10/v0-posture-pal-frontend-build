@@ -12,6 +12,7 @@ import {
   Lightbulb,
   AlertCircle,
   Zap,
+  Crown,
 } from 'lucide-react'
 
 const navigationItems = [
@@ -39,6 +40,11 @@ const navigationItems = [
     label: 'Alerts',
     href: '/alerts',
     icon: AlertCircle,
+  },
+  {
+    label: 'Premium Features',
+    href: '/features',
+    icon: Crown,
   },
   {
     label: 'Settings',
