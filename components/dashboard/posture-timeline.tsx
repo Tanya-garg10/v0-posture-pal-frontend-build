@@ -1,10 +1,7 @@
 'use client'
 
 import { Card } from '@/components/ui/card'
-import { mockPostureScores } from '@/lib/mock-data'
 import {
-  LineChart,
-  Line,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -13,8 +10,39 @@ import {
   Area,
   AreaChart,
 } from 'recharts'
+import { usePostureHistory } from '@/hooks/use-api'
+import { LoadingState, ErrorState } from '@/components/state-components'
 
 export default function PostureTimeline() {
+  const { history, isLoading, isError, error, mutate } = usePostureHistory()
+
+  if (isLoading) {
+    return (
+      <Card className="p-7 border-border/60">
+        <h3 className="text-lg font-semibold text-foreground mb-6">Today's Timeline</h3>
+        <LoadingState text="Loading timeline data..." />
+      </Card>
+    )
+  }
+
+  if (isError) {
+    return (
+      <Card className="p-7 border-border/60">
+        <h3 className="text-lg font-semibold text-foreground mb-6">Today's Timeline</h3>
+        <ErrorState
+          title="Failed to load timeline"
+          description={error || 'Unable to fetch posture history.'}
+          onRetry={() => mutate()}
+        />
+      </Card>
+    )
+  }
+
+  const chartData = history || []
+  const avgScore = chartData.length > 0 ? Math.round(chartData.reduce((sum, d) => sum + d.score, 0) / chartData.length) : 0
+  const bestScore = chartData.length > 0 ? Math.max(...chartData.map(d => d.score)) : 0
+  const worstScore = chartData.length > 0 ? Math.min(...chartData.map(d => d.score)) : 0
+
   return (
     <Card className="p-7 border-border/60">
       <div className="flex items-center justify-between mb-6">
@@ -28,7 +56,7 @@ export default function PostureTimeline() {
 
       <div className="h-72 -mx-2">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={mockPostureScores} margin={{ top: 10, right: 30, left: -20, bottom: 0 }}>
+          <AreaChart data={chartData} margin={{ top: 10, right: 30, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="5%" stopColor="#2563eb" stopOpacity={0.25} />
@@ -63,15 +91,15 @@ export default function PostureTimeline() {
       <div className="mt-6 grid grid-cols-3 gap-3">
         <div className="p-4 bg-muted/40 rounded-lg text-center hover:bg-muted/60 transition-colors">
           <p className="text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider">Average</p>
-          <p className="text-xl font-bold text-foreground">79%</p>
+          <p className="text-xl font-bold text-foreground">{avgScore}%</p>
         </div>
         <div className="p-4 bg-secondary/10 rounded-lg text-center hover:bg-secondary/15 transition-colors">
           <p className="text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider">Best</p>
-          <p className="text-xl font-bold text-secondary">85%</p>
+          <p className="text-xl font-bold text-secondary">{bestScore}%</p>
         </div>
         <div className="p-4 bg-destructive/10 rounded-lg text-center hover:bg-destructive/15 transition-colors">
           <p className="text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider">Worst</p>
-          <p className="text-xl font-bold text-destructive">65%</p>
+          <p className="text-xl font-bold text-destructive">{worstScore}%</p>
         </div>
       </div>
     </Card>

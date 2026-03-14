@@ -2,9 +2,35 @@
 
 import { Card } from '@/components/ui/card'
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts'
+import { usePostureScore } from '@/hooks/use-api'
+import { LoadingState, ErrorState } from '@/components/state-components'
 
 export default function PostureScoreRing() {
-  const score = 79
+  const { score: scoreData, isLoading, isError, error, mutate } = usePostureScore()
+  const score = scoreData?.today || 0
+
+  if (isLoading) {
+    return (
+      <Card className="p-7 border-border/60">
+        <h3 className="text-lg font-semibold text-foreground mb-6">Today's Score</h3>
+        <LoadingState text="Loading your score..." />
+      </Card>
+    )
+  }
+
+  if (isError) {
+    return (
+      <Card className="p-7 border-border/60">
+        <h3 className="text-lg font-semibold text-foreground mb-6">Today's Score</h3>
+        <ErrorState
+          title="Failed to load score"
+          description={error || 'Unable to fetch your posture score.'}
+          onRetry={() => mutate()}
+        />
+      </Card>
+    )
+  }
+
   const data = [
     { name: 'score', value: score },
     { name: 'remaining', value: 100 - score },

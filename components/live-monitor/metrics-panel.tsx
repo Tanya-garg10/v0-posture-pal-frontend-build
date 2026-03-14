@@ -1,61 +1,64 @@
 import { Card } from '@/components/ui/card'
-import { mockLiveMetrics } from '@/lib/mock-data'
 import { Gauge, Activity, Zap } from 'lucide-react'
+import { EmptyState } from '@/components/state-components'
 
-export default function MetricsPanel() {
-  const metrics = [
+export default function MetricsPanel({ analysisData }: { analysisData?: any }) {
+  // Use API data if available, fallback to empty state
+  const metrics = analysisData ? [
     {
       label: 'Current Score',
-      value: `${mockLiveMetrics.currentScore}%`,
+      value: `${analysisData.overallScore}%`,
       icon: Gauge,
       color: 'primary',
     },
     {
       label: 'Neck Angle',
-      value: `${mockLiveMetrics.neckAngle}°`,
+      value: `${analysisData.neckAngle}°`,
       icon: Activity,
       color: 'secondary',
     },
     {
       label: 'Spine Alignment',
-      value: `${mockLiveMetrics.spineAlignment}°`,
+      value: `${analysisData.spineAlignment}%`,
       icon: Zap,
       color: 'accent',
     },
-    {
-      label: 'Session Duration',
-      value: `${mockLiveMetrics.sessionDuration}s`,
-      icon: Activity,
-      color: 'primary',
-    },
-  ]
+  ] : []
 
   return (
-    <Card className="p-4 space-y-3">
-      <h3 className="font-semibold text-foreground">Live Metrics</h3>
+    <Card className="p-6 border-border/60">
+      <h3 className="font-semibold text-foreground mb-4">Live Metrics</h3>
 
-      <div className="space-y-2">
-        {metrics.map((metric, idx) => {
-          const Icon = metric.icon
-          const colorMap = {
-            primary: 'bg-primary/10 text-primary',
-            secondary: 'bg-secondary/10 text-secondary',
-            accent: 'bg-accent/10 text-accent',
-          }
+      {metrics.length === 0 ? (
+        <EmptyState
+          title="No data yet"
+          description="Start monitoring to see live metrics here."
+          icon={Activity}
+        />
+      ) : (
+        <div className="space-y-2">
+          {metrics.map((metric, idx) => {
+            const Icon = metric.icon
+            const colorMap = {
+              primary: 'bg-primary/10 text-primary',
+              secondary: 'bg-secondary/10 text-secondary',
+              accent: 'bg-accent/10 text-accent',
+            }
 
-          return (
-            <div key={idx} className="flex items-center justify-between p-2 bg-muted/30 rounded-lg">
-              <div className="flex items-center gap-2">
-                <div className={`p-2 rounded ${colorMap[metric.color as keyof typeof colorMap]}`}>
-                  <Icon className="w-4 h-4" />
+            return (
+              <div key={idx} className="flex items-center justify-between p-3 bg-muted/40 rounded-lg hover:bg-muted/60 transition-colors">
+                <div className="flex items-center gap-3">
+                  <div className={`p-2 rounded-lg ${colorMap[metric.color as keyof typeof colorMap]}`}>
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="text-sm text-muted-foreground">{metric.label}</span>
                 </div>
-                <span className="text-sm text-muted-foreground">{metric.label}</span>
+                <span className="text-sm font-bold text-foreground">{metric.value}</span>
               </div>
-              <span className="text-sm font-bold text-foreground">{metric.value}</span>
-            </div>
-          )
-        })}
-      </div>
+            )
+          })}
+        </div>
+      )}
     </Card>
   )
 }

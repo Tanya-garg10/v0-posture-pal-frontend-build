@@ -1,10 +1,14 @@
+'use client'
+
 import Link from 'next/link'
 import { Card } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { mockAlerts } from '@/lib/mock-data'
 import { AlertCircle, CheckCircle2, Clock, ArrowRight } from 'lucide-react'
+import { useAlerts } from '@/hooks/use-api'
+import { LoadingState, ErrorState, EmptyState } from '@/components/state-components'
 
-function formatTime(date: Date) {
+function formatTime(dateString: string) {
+  const date = new Date(dateString)
   const now = new Date()
   const diff = now.getTime() - date.getTime()
   const minutes = Math.floor(diff / 60000)
@@ -17,7 +21,30 @@ function formatTime(date: Date) {
 }
 
 export default function AlertsList() {
-  const recentAlerts = mockAlerts.slice(0, 3)
+  const { alerts, isLoading, isError, error, mutate } = useAlerts()
+  const recentAlerts = alerts?.slice(0, 3) ?? []
+
+  if (isLoading) {
+    return (
+      <Card className="p-6 border-border/60">
+        <h3 className="text-xl font-semibold text-foreground mb-6">Recent Alerts</h3>
+        <LoadingState text="Loading alerts..." />
+      </Card>
+    )
+  }
+
+  if (isError) {
+    return (
+      <Card className="p-6 border-border/60">
+        <h3 className="text-xl font-semibold text-foreground mb-6">Recent Alerts</h3>
+        <ErrorState
+          title="Failed to load alerts"
+          description={error || 'Unable to fetch your alerts. Please try again.'}
+          onRetry={() => mutate()}
+        />
+      </Card>
+    )
+  }
 
   return (
     <Card className="p-6 border-border/60">
@@ -32,9 +59,11 @@ export default function AlertsList() {
       </div>
 
       {recentAlerts.length === 0 ? (
-        <div className="py-8 text-center">
-          <p className="text-muted-foreground text-sm">No recent alerts. Keep up the great posture!</p>
-        </div>
+        <EmptyState
+          title="No alerts yet"
+          description="Your posture is looking great! Keep it up."
+          icon={AlertCircle}
+        />
       ) : (
         <div className="space-y-3">
           {recentAlerts.map((alert) => (
