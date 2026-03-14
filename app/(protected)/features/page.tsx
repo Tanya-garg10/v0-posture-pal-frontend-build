@@ -10,14 +10,14 @@ import PoseSkeleton from '@/components/pose/pose-skeleton'
 import NotificationCenter from '@/components/notifications/notification-center'
 import CorporateDashboard from '@/components/corporate/corporate-dashboard'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { Flame, Award, Lightbulb, Clock, Layout, Stretcher, Zap, Bell, Users } from 'lucide-react'
+import { Flame, Award, Lightbulb, Clock, Activity, Activity as StretchIcon, Zap, Bell, Users } from 'lucide-react'
 
 export default function FeaturesPage() {
   const features = [
     { id: 'gamification', label: 'Gamification', icon: Flame },
     { id: 'ai-coach', label: 'AI Coach', icon: Lightbulb },
-    { id: 'setup', label: 'Desk Setup', icon: Layout },
-    { id: 'exercises', label: 'Stretches', icon: Stretcher },
+    { id: 'setup', label: 'Desk Setup', icon: Clock },
+    { id: 'exercises', label: 'Stretches', icon: StretchIcon },
     { id: 'pose', label: 'Pose AI', icon: Zap },
     { id: 'notifications', label: 'Notifications', icon: Bell },
     { id: 'corporate', label: 'Corporate', icon: Users },
