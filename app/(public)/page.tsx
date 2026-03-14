@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { Button } from '@/components/ui/button'
-import { ArrowRight, CheckCircle, Zap, BarChart3, Bell, Lightbulb } from 'lucide-react'
+import { ArrowRight, CheckCircle, Zap, BarChart3, Bell, Lightbulb, Camera } from 'lucide-react'
 
 export default function LandingPage() {
   return (
@@ -62,7 +62,7 @@ export default function LandingPage() {
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
-                icon: Activity,
+                icon: Camera,
                 title: 'Live Monitoring',
                 description: 'Real-time posture analysis with AI-powered detection',
               },
