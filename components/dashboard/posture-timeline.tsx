@@ -16,41 +16,43 @@ import {
 
 export default function PostureTimeline() {
   return (
-    <Card className="p-6">
-      <div className="flex items-center justify-between mb-4">
+    <Card className="p-7 border-border/60">
+      <div className="flex items-center justify-between mb-6">
         <h3 className="text-lg font-semibold text-foreground">Today's Timeline</h3>
-        <div className="flex gap-2">
-          <button className="px-3 py-1 text-sm rounded-lg bg-primary text-white">24h</button>
-          <button className="px-3 py-1 text-sm rounded-lg hover:bg-muted text-foreground">Week</button>
-          <button className="px-3 py-1 text-sm rounded-lg hover:bg-muted text-foreground">Month</button>
+        <div className="flex gap-2 bg-muted/40 p-1 rounded-lg">
+          <button className="px-4 py-1.5 text-xs font-semibold rounded-lg bg-primary text-white transition-all hover:shadow-md">24h</button>
+          <button className="px-4 py-1.5 text-xs font-semibold rounded-lg hover:bg-white/50 text-foreground transition-colors">Week</button>
+          <button className="px-4 py-1.5 text-xs font-semibold rounded-lg hover:bg-white/50 text-foreground transition-colors">Month</button>
         </div>
       </div>
 
-      <div className="h-64">
+      <div className="h-72 -mx-2">
         <ResponsiveContainer width="100%" height="100%">
-          <AreaChart data={mockPostureScores} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
+          <AreaChart data={mockPostureScores} margin={{ top: 10, right: 30, left: -20, bottom: 0 }}>
             <defs>
               <linearGradient id="colorScore" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
-                <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
+                <stop offset="5%" stopColor="#2563eb" stopOpacity={0.25} />
+                <stop offset="95%" stopColor="#2563eb" stopOpacity={0} />
               </linearGradient>
             </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
-            <XAxis dataKey="time" stroke="#6b7280" />
-            <YAxis stroke="#6b7280" domain={[0, 100]} />
+            <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" opacity={0.4} vertical={false} />
+            <XAxis dataKey="time" stroke="#94a3b8" fontSize={12} />
+            <YAxis stroke="#94a3b8" fontSize={12} domain={[0, 100]} />
             <Tooltip
               contentStyle={{
                 backgroundColor: '#ffffff',
-                border: '1px solid #e5e7eb',
-                borderRadius: '0.5rem',
+                border: '1px solid #e2e8f0',
+                borderRadius: '0.75rem',
+                boxShadow: '0 4px 6px rgba(0, 0, 0, 0.07)',
               }}
-              labelStyle={{ color: '#1a1a1a' }}
+              labelStyle={{ color: '#0f1419' }}
+              formatter={(value) => `${value}%`}
             />
             <Area
               type="monotone"
               dataKey="score"
-              stroke="#3b82f6"
-              strokeWidth={2}
+              stroke="#2563eb"
+              strokeWidth={2.5}
               fillOpacity={1}
               fill="url(#colorScore)"
             />
@@ -58,18 +60,18 @@ export default function PostureTimeline() {
         </ResponsiveContainer>
       </div>
 
-      <div className="mt-4 grid grid-cols-3 gap-4 text-center">
-        <div>
-          <p className="text-xs text-muted-foreground mb-1">Average</p>
-          <p className="text-lg font-semibold text-foreground">79%</p>
+      <div className="mt-6 grid grid-cols-3 gap-3">
+        <div className="p-4 bg-muted/40 rounded-lg text-center hover:bg-muted/60 transition-colors">
+          <p className="text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider">Average</p>
+          <p className="text-xl font-bold text-foreground">79%</p>
         </div>
-        <div>
-          <p className="text-xs text-muted-foreground mb-1">Best</p>
-          <p className="text-lg font-semibold text-secondary">85%</p>
+        <div className="p-4 bg-secondary/10 rounded-lg text-center hover:bg-secondary/15 transition-colors">
+          <p className="text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider">Best</p>
+          <p className="text-xl font-bold text-secondary">85%</p>
         </div>
-        <div>
-          <p className="text-xs text-muted-foreground mb-1">Worst</p>
-          <p className="text-lg font-semibold text-destructive">65%</p>
+        <div className="p-4 bg-destructive/10 rounded-lg text-center hover:bg-destructive/15 transition-colors">
+          <p className="text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wider">Worst</p>
+          <p className="text-xl font-bold text-destructive">65%</p>
         </div>
       </div>
     </Card>

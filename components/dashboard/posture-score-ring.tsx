@@ -11,53 +11,63 @@ export default function PostureScoreRing() {
   ]
 
   const getColor = (value: number) => {
-    if (value >= 80) return '#10b981'
-    if (value >= 60) return '#f59e0b'
-    return '#ef4444'
+    if (value >= 80) return '#059669'
+    if (value >= 60) return '#d97706'
+    return '#dc2626'
   }
 
   return (
-    <Card className="p-6">
-      <h3 className="text-lg font-semibold text-foreground mb-4">Today's Score</h3>
+    <Card className="p-7 border-border/60">
+      <h3 className="text-lg font-semibold text-foreground mb-6">Today's Score</h3>
 
-      <div className="flex justify-center mb-4">
-        <div className="relative w-32 h-32">
+      <div className="flex justify-center mb-8">
+        <div className="relative w-40 h-40">
           <ResponsiveContainer width="100%" height="100%">
             <PieChart>
               <Pie
                 data={data}
                 cx="50%"
                 cy="50%"
-                innerRadius={50}
-                outerRadius={65}
+                innerRadius={58}
+                outerRadius={78}
                 dataKey="value"
                 startAngle={90}
                 endAngle={-270}
+                strokeWidth={0}
               >
                 <Cell fill={getColor(score)} />
-                <Cell fill="#f3f4f6" />
+                <Cell fill="#f0f4f8" />
               </Pie>
             </PieChart>
           </ResponsiveContainer>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <p className="text-2xl font-bold text-foreground">{score}%</p>
-            <p className="text-xs text-muted-foreground">Good</p>
+            <p className="text-3xl font-bold text-foreground">{score}%</p>
+            <p className="text-xs text-muted-foreground font-medium mt-1">Good</p>
           </div>
         </div>
       </div>
 
-      <div className="space-y-3 text-sm">
-        <div className="flex items-center justify-between">
-          <span className="text-muted-foreground">Good posture</span>
-          <span className="font-semibold text-foreground">68%</span>
+      <div className="space-y-3.5 pt-2 border-t border-border/40">
+        <div className="flex items-center justify-between py-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-2.5 h-2.5 bg-secondary rounded-full"></div>
+            <span className="text-sm text-muted-foreground">Good posture</span>
+          </div>
+          <span className="font-semibold text-foreground text-sm">68%</span>
         </div>
-        <div className="flex items-center justify-between">
-          <span className="text-muted-foreground">Fair posture</span>
-          <span className="font-semibold text-foreground">22%</span>
+        <div className="flex items-center justify-between py-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-2.5 h-2.5 bg-amber-500 rounded-full"></div>
+            <span className="text-sm text-muted-foreground">Fair posture</span>
+          </div>
+          <span className="font-semibold text-foreground text-sm">22%</span>
         </div>
-        <div className="flex items-center justify-between">
-          <span className="text-muted-foreground">Poor posture</span>
-          <span className="font-semibold text-foreground">10%</span>
+        <div className="flex items-center justify-between py-2">
+          <div className="flex items-center gap-2.5">
+            <div className="w-2.5 h-2.5 bg-destructive rounded-full"></div>
+            <span className="text-sm text-muted-foreground">Poor posture</span>
+          </div>
+          <span className="font-semibold text-foreground text-sm">10%</span>
         </div>
       </div>
     </Card>

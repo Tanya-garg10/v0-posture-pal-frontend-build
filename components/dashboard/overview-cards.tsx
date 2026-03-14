@@ -35,24 +35,24 @@ export default function OverviewCards() {
   ]
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
       {cards.map((card, idx) => {
         const Icon = card.icon
         const colorClasses = {
-          primary: 'bg-primary/10 text-primary',
-          secondary: 'bg-secondary/10 text-secondary',
-          accent: 'bg-accent/10 text-accent',
+          primary: 'bg-primary/12 text-primary',
+          secondary: 'bg-secondary/12 text-secondary',
+          accent: 'bg-accent/12 text-accent',
         }
 
         return (
-          <Card key={idx} className="p-6 hover:shadow-lg transition-shadow">
+          <Card key={idx} className="p-6 border-border/60 hover:border-primary/30 hover:shadow-md transition-all duration-200 group">
             <div className="flex items-start justify-between">
               <div className="flex-1">
-                <p className="text-sm text-muted-foreground mb-1">{card.title}</p>
-                <h3 className="text-2xl font-bold text-foreground mb-2">{card.value}</h3>
-                <p className="text-xs text-muted-foreground">{card.description}</p>
+                <p className="text-xs font-medium text-muted-foreground mb-2 uppercase tracking-wide">{card.title}</p>
+                <h3 className="text-3xl font-bold text-foreground mb-3">{card.value}</h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">{card.description}</p>
               </div>
-              <div className={`p-3 rounded-lg ${colorClasses[card.color as keyof typeof colorClasses]}`}>
+              <div className={`p-3 rounded-xl ${colorClasses[card.color as keyof typeof colorClasses]} group-hover:shadow-md transition-all`}>
                 <Icon className="w-6 h-6" />
               </div>
             </div>

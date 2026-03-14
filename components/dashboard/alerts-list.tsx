@@ -20,62 +20,68 @@ export default function AlertsList() {
   const recentAlerts = mockAlerts.slice(0, 3)
 
   return (
-    <Card className="p-6">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-lg font-semibold text-foreground">Recent Alerts</h3>
+    <Card className="p-6 border-border/60">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-xl font-semibold text-foreground">Recent Alerts</h3>
         <Link href="/alerts">
-          <Button variant="ghost" size="sm" className="text-primary hover:text-primary/90">
+          <Button variant="ghost" size="sm" className="text-primary hover:bg-primary/10 h-8">
             View All
             <ArrowRight className="w-4 h-4 ml-1" />
           </Button>
         </Link>
       </div>
 
-      <div className="space-y-3">
-        {recentAlerts.map((alert) => (
-          <div
-            key={alert.id}
-            className={`p-4 rounded-lg border ${
-              alert.resolved
-                ? 'bg-green-50 border-green-200'
-                : 'bg-red-50 border-red-200'
-            }`}
-          >
-            <div className="flex items-start gap-3">
-              <div className="mt-1">
-                {alert.resolved ? (
-                  <CheckCircle2 className="w-5 h-5 text-secondary" />
-                ) : (
-                  <AlertCircle className="w-5 h-5 text-destructive" />
-                )}
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <p className="font-semibold text-foreground text-sm">{alert.type}</p>
-                    <p className="text-sm text-muted-foreground">{alert.message}</p>
-                  </div>
-                  <span
-                    className={`px-2 py-1 text-xs rounded font-semibold flex-shrink-0 ${
-                      alert.severity === 'high'
-                        ? 'bg-destructive/20 text-destructive'
-                        : alert.severity === 'medium'
-                        ? 'bg-amber-100 text-amber-700'
-                        : 'bg-blue-100 text-blue-700'
-                    }`}
-                  >
-                    {alert.severity}
-                  </span>
+      {recentAlerts.length === 0 ? (
+        <div className="py-8 text-center">
+          <p className="text-muted-foreground text-sm">No recent alerts. Keep up the great posture!</p>
+        </div>
+      ) : (
+        <div className="space-y-3">
+          {recentAlerts.map((alert) => (
+            <div
+              key={alert.id}
+              className={`p-4 rounded-xl border transition-all ${
+                alert.resolved
+                  ? 'bg-secondary/8 border-secondary/30 hover:bg-secondary/12'
+                  : 'bg-destructive/8 border-destructive/30 hover:bg-destructive/12'
+              }`}
+            >
+              <div className="flex items-start gap-3">
+                <div className="mt-1 flex-shrink-0">
+                  {alert.resolved ? (
+                    <CheckCircle2 className="w-5 h-5 text-secondary" />
+                  ) : (
+                    <AlertCircle className="w-5 h-5 text-destructive" />
+                  )}
                 </div>
-                <div className="flex items-center gap-1 mt-2 text-xs text-muted-foreground">
-                  <Clock className="w-3 h-3" />
-                  {formatTime(alert.timestamp)}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="font-semibold text-foreground text-sm">{alert.type}</p>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{alert.message}</p>
+                    </div>
+                    <span
+                      className={`px-3 py-1 text-xs rounded-full font-semibold flex-shrink-0 ${
+                        alert.severity === 'high'
+                          ? 'bg-destructive/20 text-destructive'
+                          : alert.severity === 'medium'
+                          ? 'bg-amber-200/40 text-amber-900'
+                          : 'bg-blue-200/40 text-blue-900'
+                      }`}
+                    >
+                      {alert.severity}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1 mt-2 text-xs text-muted-foreground">
+                    <Clock className="w-3 h-3" />
+                    {formatTime(alert.timestamp)}
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </Card>
   )
 }

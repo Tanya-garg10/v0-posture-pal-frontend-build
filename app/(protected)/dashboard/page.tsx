@@ -9,17 +9,17 @@ import RecommendationCard from '@/components/dashboard/recommendation-card'
 
 export default function DashboardPage() {
   return (
-    <div className="p-6 space-y-6">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold text-foreground">Dashboard</h1>
-        <p className="text-muted-foreground">Welcome back! Here's your posture overview.</p>
+    <div className="p-8 space-y-8 max-w-7xl">
+      <div className="space-y-3">
+        <h1 className="text-4xl font-bold text-foreground tracking-tight">Dashboard</h1>
+        <p className="text-lg text-muted-foreground">Welcome back! Here's your posture overview for today.</p>
       </div>
 
       {/* Overview Cards */}
       <OverviewCards />
 
       {/* Main Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
         {/* Left Column */}
         <div className="lg:col-span-2 space-y-6">
           <LiveMonitorCard />
